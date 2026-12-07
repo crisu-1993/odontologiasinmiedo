@@ -23,6 +23,15 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clam
 .sub{color:#4A5163;font-size:17.5px;margin:14px auto 0;max-width:44ch;text-wrap:balance}
 .cal{margin:8px 0 0;border:1px solid rgba(54,60,77,.12);border-radius:16px;overflow:hidden;background:#fff}
 .calendly-inline-widget{min-width:300px;height:720px}
+.sub b{color:#167780}
+.wrap.book{max-width:1120px;display:grid;gap:16px}
+.book .cal{margin:0}
+.book .alt{margin:0;order:-1;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-align:left}
+.book .alt-ico{grid-row:span 2;font-size:22px}
+.book .alt h2{font-size:21px;margin:0}
+.book .alt p{margin:0;font-size:14.5px}
+.book .alt .wa{grid-column:1 / -1;margin-top:10px;max-width:none;font-size:15.5px;padding:12px 14px}
+@media(min-width:900px){.wrap.book{grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}.book .alt{order:0;position:sticky;top:24px;display:block;text-align:center;padding:26px 22px}.book .alt-ico{display:block;font-size:30px;margin-bottom:8px}.book .alt h2{font-size:25px;margin-bottom:8px}.book .alt p{margin-bottom:16px}.book .alt .wa{margin-top:0;font-size:15.5px}}
 .alt{margin:22px 0 0;background:#EFF9FA;border:1px solid rgba(23,125,134,.22);border-radius:16px;padding:22px 18px;text-align:center}
 .alt h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:26px;line-height:1.15;margin:0 0 6px}
 .alt p{color:#4A5163;font-size:15.5px;margin:0 0 14px}
@@ -45,13 +54,14 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clam
 <header class="hero"><div class="wrap">
   <p class="kicker">Gracias por tu confianza</p>
   <h1 id="saludo">Conozcámonos</h1>
-  <p class="sub">¡Shhh! Tus respuestas quedan entre nosotros. Ahora elige el día y la hora que mejor te acomoden 👇</p>
+  <p class="sub">¡Shhh! Tus respuestas quedan entre nosotros. Ahora elige el día y la hora para nuestra <b>videollamada de 15 minutos por Google Meet</b> 👇</p>
 </div></header>
 
-<section><div class="wrap">
+<section><div class="wrap book">
   <div class="cal"><div class="calendly-inline-widget" id="cal" data-url="https://calendly.com/odontologiasinmiedo/reunion-de-confianza"></div></div>
 
   <div class="alt">
+    <span class="alt-ico" aria-hidden="true">💬</span>
     <h2>¿No te acomodan estos horarios?</h2>
     <p>Escríbenos y buscamos juntos otro momento.</p>
     <a class="wa" id="wa" href="https://wa.me/56923797159?text=%C2%A1Hola%20Coni%21%20Ya%20respond%C3%AD%20la%20encuesta%2C%20pero%20no%20me%20acomodan%20los%20horarios%20para%20conocernos.%20%C2%BFPodemos%20coordinar%20otro%20momento%3F" target="_blank" rel="noopener">💬 No puedo en estos horarios, prefiero coordinar por WhatsApp</a>
