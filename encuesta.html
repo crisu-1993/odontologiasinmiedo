@@ -132,7 +132,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clam
     f.setAttribute("marginwidth", "0");
     f.setAttribute("title", "Antes de conocernos");
     // Se carga directo; embed.js de Tally solo ajusta la altura.
-    f.src = BASE + "&rut=" + encodeURIComponent(rut) + "&originPage=" + encodeURIComponent(location.pathname);
+    f.src = BASE + "&" + encodeURIComponent("RUT del paciente") + "=" + encodeURIComponent(rut) + "&originPage=" + encodeURIComponent(location.pathname);
     // Las preguntas aparecen una vez, desde un difuminado, cuando la encuesta termina de cargar.
     box.classList.remove("appear");
     box.classList.add("wait");
