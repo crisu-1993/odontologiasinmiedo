@@ -60,7 +60,10 @@ position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:
 #vsl .reel{position:relative;width:min(78vw,340px);aspect-ratio:9/16;margin:28px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--hair);box-shadow:0 24px 50px -24px rgba(23,125,134,.55);background:var(--n9)}
 @media(min-width:820px){#vsl .reel{width:360px}}
 #vsl .reel video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
-#vsl .reel .sound{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);border:0;border-radius:99px;background:rgba(255,255,255,.94);color:var(--w);font:inherit;font-weight:800;font-size:14px;line-height:1.2;padding:10px 16px;box-shadow:0 8px 22px -8px rgba(23,60,70,.5);cursor:pointer;white-space:nowrap}
+#vsl .reel .sound{position:absolute;right:12px;bottom:12px;width:52px;height:52px;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.94);color:var(--ac);box-shadow:0 8px 22px -8px rgba(23,60,70,.5);cursor:pointer;padding:0}
+#vsl .reel .sound::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);animation:reelPulse 2s ease-out infinite}
+@keyframes reelPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){#vsl .reel .sound::after{animation:none}}
 #vsl .reel .sound.off{display:none}
 #vsl .vid{width:100%;max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--hair);box-shadow:0 24px 50px -30px rgba(23,125,134,.55);background:var(--n9)}
 #vsl .cta{display:block;width:100%;max-width:440px;margin:24px auto 0;text-align:center;background:var(--ac);color:var(--acink);text-decoration:none;font-weight:800;font-size:18px;padding:16px 22px;border-radius:12px;box-shadow:0 14px 30px -16px var(--ac);transition:background .2s}
@@ -198,7 +201,7 @@ position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:
     <p class="sub">Primero te escuchamos, después te explicamos cada paso y tú decides cuándo seguir. Puedes pedir una pausa cuando lo necesites 🤍</p>
     <div class="reel">
       <video id="reel-v" src="video-bienvenida.mp4" poster="video-bienvenida.jpg" autoplay muted playsinline preload="metadata" aria-label="Video de bienvenida de la Dra. Coni"></video>
-      <button class="sound" id="reel-s" type="button">🔊 Toca para escuchar a Coni</button>
+      <button class="sound" id="reel-s" type="button" aria-label="Activar sonido"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6"/></svg></button>
     </div>
     <div class="watch">
       <a class="cta" href="encuesta.html">💬 Pincha aquí, te queremos conocer</a>
