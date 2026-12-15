@@ -57,6 +57,11 @@ position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:
 #vsl .watch .online-note b{color:var(--actext);font-weight:800}
 #vsl .watch .kicker{margin-bottom:6px}
 #vsl .watch p{color:var(--w2);font-size:15.5px;margin-bottom:14px}
+#vsl .reel{position:relative;width:min(78vw,340px);aspect-ratio:9/16;margin:28px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--hair);box-shadow:0 24px 50px -24px rgba(23,125,134,.55);background:var(--n9)}
+@media(min-width:820px){#vsl .reel{width:360px}}
+#vsl .reel video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+#vsl .reel .sound{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);border:0;border-radius:99px;background:rgba(255,255,255,.94);color:var(--w);font:inherit;font-weight:800;font-size:14px;line-height:1.2;padding:10px 16px;box-shadow:0 8px 22px -8px rgba(23,60,70,.5);cursor:pointer;white-space:nowrap}
+#vsl .reel .sound.off{display:none}
 #vsl .vid{width:100%;max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--hair);box-shadow:0 24px 50px -30px rgba(23,125,134,.55);background:var(--n9)}
 #vsl .cta{display:block;width:100%;max-width:440px;margin:24px auto 0;text-align:center;background:var(--ac);color:var(--acink);text-decoration:none;font-weight:800;font-size:18px;padding:16px 22px;border-radius:12px;box-shadow:0 14px 30px -16px var(--ac);transition:background .2s}
 #vsl .cta:hover{background:var(--acd)}
@@ -191,6 +196,10 @@ position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:
     <span class="badge">Marca registrada <b>· Talca</b></span>
     <h1>Atiéndete <u>en calma.</u></h1>
     <p class="sub">Primero te escuchamos, después te explicamos cada paso y tú decides cuándo seguir. Puedes pedir una pausa cuando lo necesites 🤍</p>
+    <div class="reel">
+      <video id="reel-v" src="video-bienvenida.mp4" poster="video-bienvenida.jpg" autoplay muted playsinline preload="metadata" aria-label="Video de bienvenida de la Dra. Coni"></video>
+      <button class="sound" id="reel-s" type="button">🔊 Toca para escuchar a Coni</button>
+    </div>
     <div class="watch">
       <a class="cta" href="encuesta.html">💬 Pincha aquí, te queremos conocer</a>
       <p class="online-note">Primero una encuesta breve y luego una <b>videollamada de 15 minutos</b>, desde donde estés.</p>
@@ -273,6 +282,17 @@ position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:
     <p class="urg-safe">Si tienes sangrado que no se detiene, hinchazón que dificulta respirar o tragar, o un golpe fuerte en la cara, acude de inmediato al servicio de urgencia más cercano.</p>
   </div></dialog>
 </div>
+<script>
+(function(){var v=document.getElementById('reel-v'),b=document.getElementById('reel-s');if(!v||!b)return;
+var calma=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window){v.removeAttribute('autoplay');v.pause();
+if(!calma)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v.ended)v.play().catch(function(){});}else v.pause();});},{threshold:0.5}).observe(v);}
+else if(calma){v.removeAttribute('autoplay');v.pause();}
+function sonido(){v.muted=false;v.currentTime=0;v.play();b.classList.add('off');}
+b.addEventListener('click',function(e){e.stopPropagation();sonido();});
+v.addEventListener('click',function(){if(v.muted)sonido();else if(v.paused)v.play();else v.pause();});
+})();
+</script>
 <script>
 (function(){var d=document.getElementById('urg-dlg'),o=document.getElementById('urg-open');if(!d||!o||typeof d.showModal!=='function')return;
 o.addEventListener('click',function(e){e.preventDefault();d.showModal();});
